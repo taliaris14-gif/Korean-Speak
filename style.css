@@ -1,0 +1,147 @@
+/* Korean Speak: K-drama scene look. Hanji paper by day, Seoul night sky by night. */
+:root {
+  --bg: #fbf6ee;          /* hanji paper */
+  --paper-line: #d9e3ef;  /* pale blue notebook rule */
+  --card: #fffdf9;
+  --text: #8c2f4b;        /* deep rose */
+  --soft: #a8687e;
+  --sakura: #f6b8c8;
+  --sakura-deep: #e07893;
+  --stamp: #c8364f;       /* dojang seal red */
+  --scene-top: #ffe1ea;
+  --scene-bottom: #fbd0dc;
+  --sub-bg: rgba(40, 20, 30, .78);
+  --sub-text: #fff7f9;
+  --good: #3c8f6a;
+  --close: #c98a2a;
+  --retry: #c8364f;
+  --bunny: #ffffff;
+  --bunny-line: #b05a78;
+  --serif: "Gowun Batang", "AppleMyungjo", "Batang", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161a2e; --paper-line: #20253d; --card: #1e2238; --text: #ffd3df; --soft: #c9a3b6;
+    --sakura: #b4587a; --sakura-deep: #ff8fb0; --stamp: #ff6f8a;
+    --scene-top: #232a4a; --scene-bottom: #3a2a4c; --sub-bg: rgba(10, 8, 20, .7); --sub-text: #fff3f7;
+    --good: #72d3a3; --close: #f2bd5e; --retry: #ff8098; --bunny: #f3eaf0; --bunny-line: #d9a2bb;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161a2e; --paper-line: #20253d; --card: #1e2238; --text: #ffd3df; --soft: #c9a3b6;
+  --sakura: #b4587a; --sakura-deep: #ff8fb0; --stamp: #ff6f8a;
+  --scene-top: #232a4a; --scene-bottom: #3a2a4c; --sub-bg: rgba(10, 8, 20, .7); --sub-text: #fff3f7;
+  --good: #72d3a3; --close: #f2bd5e; --retry: #ff8098; --bunny: #f3eaf0; --bunny-line: #d9a2bb;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background-color: var(--bg);
+  /* notebook paper: ruled lines plus a pink margin line */
+  background-image:
+    linear-gradient(90deg, transparent 0 22px, var(--sakura) 22px 24px, transparent 24px),
+    repeating-linear-gradient(0deg, transparent 0 31px, var(--paper-line) 31px 32px);
+  background-attachment: local;
+  color: var(--text);
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+main {
+  max-width: 460px; margin: 0 auto;
+  padding: max(14px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+}
+.top { display: flex; justify-content: space-between; align-items: baseline; }
+.top h1 { font-family: var(--serif); font-size: 1.25rem; margin: 0; font-weight: 700; }
+.top h1 small { font-family: inherit; font-size: .8rem; color: var(--soft); font-weight: 400; margin-left: 6px; }
+.small-btn {
+  background: none; border: none; color: var(--soft); font-size: .9rem; cursor: pointer;
+  padding: 8px 4px; text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* the drama scene */
+.scene {
+  position: relative; margin-top: 12px; border-radius: 6px; overflow: hidden;
+  aspect-ratio: 16 / 10; background: linear-gradient(180deg, var(--scene-top), var(--scene-bottom));
+  box-shadow: 0 14px 30px -18px rgba(90, 30, 50, .45);
+}
+.petal { position: absolute; fill: var(--sakura); opacity: .85; }
+.p1 { width: 22px; left: 10%; top: 12%; transform: rotate(20deg); }
+.p2 { width: 16px; left: 78%; top: 18%; transform: rotate(-30deg); }
+.p3 { width: 18px; left: 86%; top: 55%; transform: rotate(60deg); }
+.p4 { width: 12px; left: 22%; top: 48%; transform: rotate(-10deg); }
+.moon { position: absolute; right: 9%; top: 10%; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--sakura); opacity: .35; }
+.buddy { position: absolute; left: 50%; bottom: 31%; width: 22%; transform: translateX(-50%); }
+.buddy .body { fill: #ffd6e2; stroke: var(--bunny-line); stroke-width: 2.5; }
+.buddy .top { fill: #fff3f6; stroke: var(--bunny-line); stroke-width: 2.5; stroke-linejoin: round; }
+.buddy .band { fill: #ffffff; opacity: .8; }
+.buddy .berry { fill: var(--stamp); }
+.buddy .straw { fill: none; stroke: var(--sakura-deep); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.buddy .blush { fill: var(--sakura-deep); opacity: .5; }
+.buddy .eye { fill: #4a1f2e; }
+.buddy .shine { fill: #fff; }
+.buddy .mouth { fill: none; stroke: #4a1f2e; stroke-width: 2; stroke-linecap: round; }
+.bubble {
+  position: absolute; left: 8px; top: 8px; max-width: 58%;
+  background: var(--card); color: var(--text); border-radius: 14px 14px 14px 4px;
+  padding: 6px 10px; font-size: .85rem;
+}
+.subtitle {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px 10px;
+  background: var(--sub-bg); color: var(--sub-text); text-align: center;
+}
+.line-ko { font-family: var(--serif); font-size: 2.3rem; font-weight: 700; margin: 0; line-height: 1.15; }
+.line-rom { margin: 0; font-size: .95rem; opacity: .85; }
+.line-en { margin: 6px 0 0; text-align: center; color: var(--soft); font-style: italic; }
+
+/* controls */
+.row { display: flex; gap: 10px; margin-top: 14px; }
+.btn {
+  flex: 1; min-height: 52px; border-radius: 999px; border: 1.5px solid var(--sakura-deep);
+  background: var(--card); color: var(--text); font-size: 1rem; font-weight: 600; cursor: pointer; padding: 8px 12px;
+}
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.primary { background: var(--stamp); border-color: var(--stamp); color: #fff; }
+.stamp-wrap { display: flex; flex-direction: column; align-items: center; margin-top: 18px; }
+.record {
+  width: 112px; height: 112px; border-radius: 50%; border: 4px double #fff;
+  background: var(--stamp); color: #fff; font-family: var(--serif); font-size: 1rem; font-weight: 700;
+  cursor: pointer; box-shadow: 0 0 0 4px var(--stamp), 0 10px 24px -10px var(--stamp);
+}
+.record .big { display: block; font-size: 1.9rem; line-height: 1.1; }
+.record.on { animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 12px rgba(200, 54, 79, .25), 0 10px 24px -10px var(--stamp); } }
+@media (prefers-reduced-motion: reduce) { .record.on { animation: none; } }
+.note { font-size: .8rem; color: var(--soft); margin: 12px 0 0; text-align: center; }
+.status { text-align: center; margin: 8px 0 0; min-height: 1.4em; font-weight: 600; }
+.panel { background: var(--card); border-radius: 6px; padding: 18px 16px; margin-top: 16px;
+  border-top: 3px solid var(--sakura-deep); }
+.error { background: var(--card); border-radius: 6px; border-left: 4px solid var(--retry); padding: 12px 14px; margin-top: 14px; }
+.hidden { display: none !important; }
+
+/* result */
+.score-big { display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+.score-big .num { font-family: var(--serif); font-size: 3.6rem; font-weight: 700; line-height: 1; }
+.score-big .out { color: var(--soft); }
+.score-big + .lbl { text-align: center; color: var(--soft); font-size: .85rem; }
+/* syllables in Korean writing-paper (wongoji) squares */
+.syls { display: flex; justify-content: center; margin-top: 16px; }
+.syl { width: 62px; text-align: center; border: 1.5px solid var(--sakura); margin-left: -1.5px;
+  background: var(--card); padding: 4px 0 14px; position: relative; }
+.syl::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 3px; height: 4px; border-radius: 2px; }
+.syl .w { font-family: var(--serif); font-size: 1.8rem; font-weight: 700; }
+.syl .s { font-size: .72rem; color: var(--soft); }
+.syl.good::after { background: var(--good); }
+.syl.retry::after { background: var(--retry); }
+.syl.retry .w { color: var(--retry); }
+.key { text-align: center; word-spacing: 2px; font-size: .8rem; color: var(--soft); margin-top: 12px; }
+.key span { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin: 0 4px 0 12px; vertical-align: middle; }
+.key .good { background: var(--good); }
+.key .retry { background: var(--retry); }
+.heard { text-align: center; color: var(--soft); font-size: .9rem; margin-top: 10px; }
+.tip { border-left: 3px solid var(--sakura); padding: 4px 0 4px 12px; margin-top: 14px; }
