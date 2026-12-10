@@ -15,73 +15,124 @@
 <body>
 <main>
   <div class="top">
-    <h1>말해요 <small>Korean Speak · scene 0</small></h1>
-    <button class="small-btn" id="theme" type="button">Night</button>
-  </div>
-
-  <div class="scene">
-    <div class="moon"></div>
-    <svg class="petal p1" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 C15 5 15 13 10 19 C5 13 5 5 10 1Z"/></svg>
-    <svg class="petal p2" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 C15 5 15 13 10 19 C5 13 5 5 10 1Z"/></svg>
-    <svg class="petal p3" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 C15 5 15 13 10 19 C5 13 5 5 10 1Z"/></svg>
-    <svg class="petal p4" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 C15 5 15 13 10 19 C5 13 5 5 10 1Z"/></svg>
-    <div class="bubble" id="bubble">Hi! Listen first, then tap the stamp and say it.</div>
-    <svg class="buddy" viewBox="0 0 100 110" aria-hidden="true">
-      <!-- a cute strawberry-milk carton with a straw -->
-      <path class="straw" d="M62 26 L70 2 L78 4"/>
-      <path class="top" d="M24 34 L50 14 L76 34 Z"/>
-      <rect class="body" x="24" y="34" width="52" height="70" rx="6"/>
-      <rect class="band" x="24" y="76" width="52" height="16"/>
-      <circle class="berry" cx="50" cy="84" r="5"/>
-      <circle class="eye" cx="40" cy="56" r="4"/>
-      <circle class="eye" cx="60" cy="56" r="4"/>
-      <circle class="shine" cx="41.5" cy="54.5" r="1.3"/>
-      <circle class="shine" cx="61.5" cy="54.5" r="1.3"/>
-      <ellipse class="blush" cx="33" cy="64" rx="5" ry="3"/>
-      <ellipse class="blush" cx="67" cy="64" rx="5" ry="3"/>
-      <path class="mouth" d="M46 64 Q50 68 54 64"/>
-    </svg>
-    <div class="subtitle">
-      <p class="line-ko" lang="ko">안녕하세요</p>
-      <p class="line-rom">annyeonghaseyo</p>
+    <h1>말해요 <small>Korean Speak</small></h1>
+    <div>
+      <button class="small-btn" id="to-menu" type="button">☰ Lessons</button>
+      <button class="small-btn" id="theme" type="button">Night</button>
     </div>
   </div>
-  <p class="line-en">“Hello”</p>
+  <button class="small-btn review" id="review" type="button"></button>
 
-  <div class="row">
-    <button class="btn" id="play-normal" type="button">▶ Normal</button>
-    <button class="btn" id="play-slow" type="button">▶ Slow</button>
-  </div>
-
-  <div class="stamp-wrap">
-    <button class="record" id="record" type="button">● Record</button>
-  </div>
-  <p class="status" id="status" role="status" aria-live="polite"></p>
-  <p class="note">Your iPhone's speech check may send your voice to Apple to turn it into text. Nothing is saved unless you tap Save.</p>
-
-  <div class="row">
-    <button class="btn" id="play-mine" type="button" disabled>▶ Mine</button>
-    <button class="btn" id="compare" type="button" disabled>Correct → Mine</button>
-  </div>
-  <div class="row">
-    <button class="btn" id="save" type="button" disabled>Save my recording</button>
-  </div>
-
-  <section class="error hidden" id="error">
-    <div id="error-msg"></div>
-    <div class="row"><button class="btn primary" id="retry" type="button">Try the check again (no recording)</button></div>
+  <section id="menu" class="hidden">
+    <p class="menu-intro">Pick a lesson. Common words first, then phrases. Scores stay on this phone.</p>
+    <div id="menu-list"></div>
   </section>
 
-  <section class="panel hidden" id="result">
-    <div class="score-big"><span class="num" id="score">–</span><span class="out">/ 100</span></div>
-    <div class="lbl">Syllable match: how much your phone understood</div>
-    <div class="syls" id="syls"></div>
-    <div class="key"><span class="good"></span>understood <span class="retry"></span>missed</div>
-    <div class="heard" id="heard"></div>
-    <div class="tip" id="tip"></div>
+  <div id="lesson-area">
+  <div class="lesson-bar">
+    <div><b id="lesson-title"></b> · <span id="where"></span> <span class="badge hidden" id="draft-flag">draft, not checked yet</span></div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div id="scene-wrap">
+    <div class="scene">
+      <div class="moon"></div>
+      <svg class="petal p1" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 C15 5 15 13 10 19 C5 13 5 5 10 1Z"/></svg>
+      <svg class="petal p2" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 C15 5 15 13 10 19 C5 13 5 5 10 1Z"/></svg>
+      <svg class="petal p3" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 C15 5 15 13 10 19 C5 13 5 5 10 1Z"/></svg>
+      <svg class="petal p4" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 C15 5 15 13 10 19 C5 13 5 5 10 1Z"/></svg>
+      <div class="bubble" id="bubble"></div>
+      <svg class="buddy" viewBox="0 0 100 110" aria-hidden="true">
+        <path class="straw" d="M62 26 L70 2 L78 4"/>
+        <path class="top" d="M24 34 L50 14 L76 34 Z"/>
+        <rect class="body" x="24" y="34" width="52" height="70" rx="6"/>
+        <rect class="band" x="24" y="76" width="52" height="16"/>
+        <circle class="berry" cx="50" cy="84" r="5"/>
+        <circle class="eye" cx="40" cy="56" r="4"/>
+        <circle class="eye" cx="60" cy="56" r="4"/>
+        <circle class="shine" cx="41.5" cy="54.5" r="1.3"/>
+        <circle class="shine" cx="61.5" cy="54.5" r="1.3"/>
+        <ellipse class="blush" cx="33" cy="64" rx="5" ry="3"/>
+        <ellipse class="blush" cx="67" cy="64" rx="5" ry="3"/>
+        <path class="mouth" d="M46 64 Q50 68 54 64"/>
+      </svg>
+      <div class="subtitle">
+        <p class="line-ko" lang="ko" id="ko"></p>
+        <p class="line-rom" id="rom"></p>
+      </div>
+    </div>
+    <p class="line-en" id="meaning"></p>
+    <div class="steps" id="steps"></div>
+  </div>
+
+  <div class="row toggles" id="style-row">
+    <div class="seg" id="seg">
+      <button type="button" id="btn-polite">Polite</button>
+      <button type="button" id="btn-casual">With friends</button>
+    </div>
+    <button class="small-btn" id="btn-rom" type="button"></button>
+  </div>
+
+  <div id="controls">
+    <div class="row">
+      <button class="btn" id="hear-buddy" type="button">▶ Hear Dalgi</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="play-normal" type="button">▶ Normal</button>
+      <button class="btn" id="play-slow" type="button">▶ Slow</button>
+    </div>
+    <div class="stamp-wrap">
+      <button class="record" id="record" type="button">● Record</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <p class="note">Your iPhone's speech check may send your voice to Apple to turn it into text. Nothing is saved unless you tap Save. Scores stay on this phone.</p>
+    <div class="row">
+      <button class="btn" id="play-mine" type="button" disabled>▶ Mine</button>
+      <button class="btn" id="compare" type="button" disabled>Correct → Mine</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="save" type="button" disabled>Save my recording</button>
+    </div>
+
+    <section class="error hidden" id="error">
+      <div id="error-msg"></div>
+      <div class="row"><button class="btn primary" id="retry" type="button">Try the check again (no recording)</button></div>
+    </section>
+
+    <section class="panel hidden" id="result">
+      <div class="score-big"><span class="num" id="score">–</span><span class="out">/ 100</span></div>
+      <div class="lbl">Syllable match: how much your phone understood</div>
+      <div class="syls" id="syls"></div>
+      <div class="key"><span class="good"></span>understood <span class="retry"></span>missed</div>
+      <div class="heard" id="heard"></div>
+      <div class="tip" id="tip"></div>
+    </section>
+
+    <section class="panel hidden" id="use">
+      <b>Use it</b>
+      <p id="use-text"></p>
+      <button class="btn primary" id="try-use" type="button">Try it in the scene</button>
+    </section>
+  </div>
+
+  <section class="panel hidden" id="finish">
+    <b id="finish-title">Scores</b>
+    <table class="scores">
+      <thead><tr><th>Line</th><th>First try</th><th>Best</th></tr></thead>
+      <tbody id="finish-rows"></tbody>
+    </table>
+    <p><b>Review your weakest lines</b></p>
+    <div id="finish-review" class="review-list"></div>
   </section>
+
+  <div class="row nav">
+    <button class="btn" id="back" type="button">◀ Back</button>
+    <button class="btn primary" id="next" type="button">Next ▶</button>
+  </div>
+  </div>
 </main>
 <audio id="player" preload="none"></audio>
+<script src="lessons.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
